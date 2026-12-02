@@ -43,7 +43,7 @@ With illustrative `T = 20 N`, `tau ≈ 0.226 N·m`.
 
 **Interpretation:** A 25-mm *anchor offset* does not mean a 25-mm *moment arm*. This numerical result is a model prediction, not a measured assistance effect.
 
-## Week 01, three sessions of at least two hours
+## Week 01
 
 | Session | Focus | Evidence to save |
 | --- | --- | --- |
