@@ -1,7 +1,7 @@
 # AEGIS Engineering Log — Session 01
 
 **Date:** 2026-12-02  
-**Duration:** approximately 60 minutes (reported by the researcher)  
+**Duration:** approximately 60 minutes 
 **Status:** Hand calculation and sketch completed; physical experiment not started.
 
 ## Objective
