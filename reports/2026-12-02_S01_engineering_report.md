@@ -16,74 +16,186 @@ Establish the basic geometry and torque calculation for a simplified one-degree-
 
 *Primary record: researcher's handwritten notes, shared on 2026-12-02. The image is retained unchanged as submitted. Numerical results below were independently checked for arithmetic consistency.*
 
-## 3. Coordinate system and idealized assumptions
+## 3. Coordinate System and Idealized Assumptions
 
-- Elbow rotation center: **O = (0, 0) m**.
-- Upper-arm reference point: **A = (-0.120, 0.025) m**.
-- Forearm attachment point at 0°: **P(0°) = (0.100, 0) m**.
-- The forearm is treated as a rigid planar link rotating counterclockwise about O.
-- The force applied at P is directed from P toward A. For the torque calculations, tension **T is prescribed**, regardless of joint angle.
-- This model ignores friction, pulley wrap, slack, compliance, actuator limitations, gravity, and human soft-tissue movement. It is not a validated exoskeleton design.
+### 3.1 Coordinate System
 
-The general forearm attachment coordinates are
+The elbow is represented as a two-dimensional mechanical system.
 
-\[
-P(\theta)=(0.10\cos\theta,\ 0.10\sin\theta)\ \mathrm{m}.
-\]
+- **O = (0, 0) m** — Elbow rotation center.
+- **A = (−0.120, 0.025) m** — Upper-arm reference point defining the pulling direction.
+- **P(0°) = (0.100, 0) m** — Forearm attachment point at the initial position.
+- **θ** — Forearm rotation angle, measured counterclockwise from the positive x-axis.
+- **T** — Applied tensile force (N).
+- **L** — Straight-line distance between A and P (m).
+- **r_eff** — Effective moment arm (m).
+- **τ_z** — Signed torque about the elbow rotation axis (N·m).
 
-Let \(\mathbf d(\theta)=A-P(\theta)\) and \(L(\theta)=\|\mathbf d(\theta)\|\). The cable / external-force direction is \(\hat{\mathbf u}=\mathbf d/L\). The signed torque about O is
+### 3.2 Geometric Model
 
-\[
-\tau_z(\theta)=\left(P_x\frac{d_y}{L}-P_y\frac{d_x}{L}\right)T.
-\]
+The forearm is modeled as a rigid link rotating around O.
 
-The signed effective moment arm is \(r_{\mathrm{eff}}=\tau_z/T\). Its magnitude is the perpendicular distance from O to the force's line of action.
+The position of P changes with joint angle θ:
 
-## 4. Hand-calculation results, independently verified
+**P(θ) = (0.10 × cos θ, 0.10 × sin θ) m**
 
-| Joint angle | Assumed force | Point P (m) | P-to-A distance L (mm) | Effective moment arm (mm) | Ideal torque about O (N·m) |
-|---|---:|---|---:|---:|---:|
-| 0° | 20 N | (0.1000, 0.0000) | 221.416 | 11.291 | +0.2258 |
-| 0° | 30 N | (0.1000, 0.0000) | 221.416 | 11.291 | +0.3387 |
-| 30° | 20 N | (0.0866, 0.0500) | 208.110 | 39.234 | +0.7847 |
+The vector pointing from P toward A is:
 
-### Case A — 0°, 20 N
+**d(θ) = A − P(θ)**
 
-\[
-\mathbf d=(-0.22,0.025)\ \mathrm m,\quad
-r_{\mathrm{eff}}=\frac{0.1(0.025)}{\sqrt{0.22^2+0.025^2}}\approx0.011291\ \mathrm m.
-\]
+The distance between these points is:
 
-\[
-\tau_z=20(0.011291)\approx+0.226\ \mathrm{N\cdot m}.
-\]
+**L(θ) = |d(θ)| = √(dₓ² + dᵧ²)**
 
-### Case B — 0°, 30 N
+The unit vector defining the pulling direction is:
 
-The geometry is unchanged, so the lever arm remains 11.291 mm:
+**û = d / L**
 
-\[
-\tau_z=30(0.011291)\approx+0.339\ \mathrm{N\cdot m}.
-\]
+The effective moment arm is calculated using the two-dimensional cross product:
 
-### Case C — 30°, 20 N
+**r_eff = (Pₓ × dᵧ − Pᵧ × dₓ) / L**
 
-\[
-P=(0.1\cos30^\circ,0.1\sin30^\circ)=(0.086603,0.05)\ \mathrm m.
-\]
+The signed torque about O is:
 
-\[
-\mathbf d=(-0.206603,-0.025)\ \mathrm m,\quad
-L\approx0.208110\ \mathrm m.
-\]
+**τ_z = T × r_eff**
 
-\[
-r_{\mathrm{eff}}=\frac{|0.086603(-0.025)-0.05(-0.206603)|}{0.208110}
-\approx0.039234\ \mathrm m,
-\quad \tau_z\approx+0.785\ \mathrm{N\cdot m}.
-\]
+A positive torque indicates counterclockwise rotation. The magnitude |r_eff| represents the perpendicular distance between O and the force's line of action.
 
-Small discrepancies in handwritten rounded values are normal; the values above use more digits before rounding.
+### 3.3 Physical Assumptions and Limitations
+
+1. The forearm is a rigid planar link.
+2. The applied force at P always points toward A.
+3. Cable tension T is prescribed independently of joint angle.
+4. The straight-line distance L changes as the forearm rotates.
+5. Maintaining constant tension as L changes would require an appropriate external force source or an actuator capable of adjusting cable length.
+6. Point A is a geometric reference in the external-pulling model. If A becomes a physical cable anchor, it must also carry a reaction load.
+7. Friction, cable slack, compliance, actuator limitations, gravity, and human soft-tissue movement are excluded.
+
+**Important:** This is an idealized geometric model, not a validated wearable exoskeleton design.
+
+---
+
+## 4. Hand-Calculation Results
+
+### 4.1 Summary of Results
+
+| Joint angle | Applied force | A–P distance | Effective moment arm | Torque |
+|---|---:|---:|---:|---:|
+| 0° | 20 N | 221.416 mm | 11.291 mm | +0.2258 N·m |
+| 0° | 30 N | 221.416 mm | 11.291 mm | +0.3387 N·m |
+| 30° | 20 N | 208.110 mm | 39.234 mm | +0.7847 N·m |
+
+All values are theoretical results based on the prescribed-force model.
+
+### 4.2 Case A — 0° Joint Angle, 20 N Force
+
+**Step 1 — Determine the pulling direction**
+
+A = (−0.120, 0.025) m
+
+P = (0.100, 0) m
+
+d = A − P = (−0.220, 0.025) m
+
+**Step 2 — Calculate the distance**
+
+L = √(0.220² + 0.025²)
+
+**L ≈ 0.221416 m**
+
+**Step 3 — Calculate the effective moment arm**
+
+r_eff = (0.100 × 0.025) / 0.221416
+
+**r_eff ≈ 0.011291 m = 11.291 mm**
+
+**Step 4 — Calculate torque**
+
+τ_z = 20 × 0.011291
+
+**τ_z ≈ +0.226 N·m**
+
+**Observation:** A 25 mm vertical anchor offset produces an effective moment arm of only approximately 11.29 mm in this configuration.
+
+### 4.3 Case B — 0° Joint Angle, 30 N Force
+
+The geometry remains unchanged.
+
+r_eff = 0.011291 m
+
+T = 30 N
+
+τ_z = 30 × 0.011291
+
+**τ_z ≈ +0.339 N·m**
+
+**Observation:** Increasing the tensile force from 20 N to 30 N increases torque by 50%, provided the effective moment arm remains unchanged.
+
+### 4.4 Case C — 30° Joint Angle, 20 N Force
+
+**Step 1 — Calculate the new position of P**
+
+P = (0.10 × cos 30°, 0.10 × sin 30°)
+
+**P ≈ (0.086603, 0.050000) m**
+
+**Step 2 — Calculate the pulling direction**
+
+d = A − P
+
+d = (−0.120 − 0.086603, 0.025 − 0.050000)
+
+**d ≈ (−0.206603, −0.025000) m**
+
+**Step 3 — Calculate the A–P distance**
+
+L = √(0.206603² + 0.025000²)
+
+**L ≈ 0.208110 m = 208.110 mm**
+
+**Step 4 — Calculate the effective moment arm**
+
+r_eff = |0.086603 × (−0.025) − 0.050000 × (−0.206603)| / 0.208110
+
+**r_eff ≈ 0.039234 m = 39.234 mm**
+
+**Step 5 — Calculate the torque**
+
+τ_z = 20 × 0.039234
+
+**τ_z ≈ +0.785 N·m**
+
+### 4.5 Additional Finding — Cable Length Variation
+
+At 0°:
+
+L₀ = 221.416 mm
+
+At 30°:
+
+L₃₀ = 208.110 mm
+
+Change in straight-line distance:
+
+ΔL = L₃₀ − L₀
+
+ΔL = 208.110 − 221.416
+
+**ΔL ≈ −13.306 mm**
+
+The distance between A and P decreases by approximately **13.31 mm**.
+
+**Engineering implication:** A fixed-length, inextensible cable would become slack if initially taut at 0° and the two attachment points were allowed to move into the 30° configuration. Maintaining 20 N tension at 30° would require an appropriate active or passive tensioning mechanism.
+
+### 4.6 Key Findings
+
+1. Effective moment arm depends on the geometry of the force's line of action, not simply on anchor height.
+2. Torque increases linearly with applied force when geometry remains constant.
+3. Joint rotation changes both effective moment arm and the distance between the reference points.
+4. A larger theoretical moment arm does not automatically guarantee greater practical assistance because tension may change with cable length.
+5. Future AEGIS designs must account for actuator travel, tension regulation, cable slack, and the reaction-load path.
+
+**Next research question:** How can the anchor geometry and actuator travel be optimized to provide useful torque throughout the elbow's range of motion?
 
 ## 5. Main physical insights and model correction
 
