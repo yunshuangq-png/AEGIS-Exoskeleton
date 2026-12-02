@@ -51,7 +51,7 @@ With illustrative `T = 20 N`, `tau ≈ 0.226 N·m`.
 | S02 | Run a no-extra-packages Python geometry sweep and inspect CSV outputs | Python source + clearly labelled simulated CSV |
 | S03 | Compare three anchor configurations, annotate model weaknesses, and outline the first adjustable test rig | Comparison notes + hand sketch/CAD concept + log |
 
-## Later testbench measurement plan (not this week)
+## Later testbench measurement plan 
 
 Measure elbow angle, cable tension and output torque using calibrated equipment. Compare cable-free, slack, and guided-cable configurations. Record sensor uncertainty, friction and return resistance. Human-powered tensile actuation is **out of scope** for this unsupervised phase.
 
@@ -64,12 +64,12 @@ Measure elbow angle, cable tension and output torque using calibrated equipment.
 - The motor-off or broken-cable state needs explicit safety design before active testing.
 - No powered-on-body or high-load demonstrations, climbing, suspension or jumping.
 
-## Sources to investigate (not yet a literature review)
+## Sources to investigate
 
 1. *Validation of Cable-Driven Experimental Setup to Assess Movements Made with Elbow Joint Assistance*, **Applied Sciences** 15(4), 1892 (2025): https://doi.org/10.3390/app15041892
 2. *A Comprehensive Review of Elbow Exoskeletons: Classification by Structure, Actuation, and Sensing Technologies*, **Sensors** 25(14), 4263 (2025): https://doi.org/10.3390/s25144263
 
-## Researcher's own notes (fill in after doing the work)
+## Researcher's own notes 
 
 - **My reason for choosing upper-limb augmentation:** [write in your own words]
 - **What I now understand about the difference between anchor height and moment arm:** [write]
