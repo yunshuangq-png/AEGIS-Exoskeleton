@@ -76,5 +76,3 @@ Measure elbow angle, cable tension and output torque using calibrated equipment.
 - **What seems most uncertain in this model:** [write]
 - **Sketch filename / link:** [add only after sketch exists]
 - **First observation that changed my mind:** [add only after an actual observation]
-
-*This is an AI-assisted research planning template, not an admissions essay. Preserve an accurate record of what was actually checked, simulated, fabricated and measured.*
