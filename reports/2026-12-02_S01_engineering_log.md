@@ -51,7 +51,7 @@ The **positive sign** depends on the specified coordinates and rotation conventi
 
 Label the `20 N` **force applied at P toward A** as the forearm cable force. Label the equal-and-opposite force applied at A toward P as the upper-arm cable reaction. Both loads matter for later wearable interface design.
 
-## Next experiment — simulation, not hardware
+## Next experiment 
 
 Keep A_x = -0.12 m and P = (0.10, 0) m. Change the height A_y from 25 mm to **35 mm**, and recompute the moment arm and torque at 20 N. Then extend the model across elbow angles to see how the torque changes with posture.
 
