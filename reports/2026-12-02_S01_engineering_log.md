@@ -55,12 +55,6 @@ Label the `20 N` **force applied at P toward A** as the forearm cable force. Lab
 
 Keep A_x = -0.12 m and P = (0.10, 0) m. Change the height A_y from 25 mm to **35 mm**, and recompute the moment arm and torque at 20 N. Then extend the model across elbow angles to see how the torque changes with posture.
 
-## Researcher's own notes (fill in personally)
-
-- Why I think this matters for AEGIS:
-- One uncertainty in my diagram:
-- One question I want to test next:
-
 ## Data integrity
 
 Hand calculations and any future computer-generated values must remain labeled as **theoretical/simulated** until independently validated by a physical test bench.
