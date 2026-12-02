@@ -219,4 +219,4 @@ The distance between A and P decreases by approximately **13.31 mm**.
 
 - Source: hand-drawn research notes by the project owner.
 - Validation: arithmetic checked separately using the stated coordinates.
-- Data type: **THEORETICAL / ANALYTICAL**; no experimental measurements taken in S01.
+- Data type: **THEORETICAL / ANALYTICAL**; no experimental measurements taken in S01
