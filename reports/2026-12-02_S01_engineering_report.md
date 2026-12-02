@@ -108,4 +108,3 @@ Small discrepancies in handwritten rounded values are normal; the values above u
 - Source: hand-drawn research notes by the project owner.
 - Validation: arithmetic checked separately using the stated coordinates.
 - Data type: **THEORETICAL / ANALYTICAL**; no experimental measurements taken in S01.
-- Existing GitHub research baseline remains a separate document and does not need to be re-uploaded.
